@@ -23,6 +23,11 @@ crediting them is wrong. That is the largest outstanding data problem on the sit
 Build: **107 pages**, 0 broken internal links (Astro + legacy both audited).
 Outstanding document requests live in `data-raw/MANUAL-DOWNLOAD.md`.
 
+**✅ Deployed (found 2026-12-08).** The Astro build is live on myinsurancebro.com: the Hostinger
+`public_html`, last deployed 2026-10-26, was byte-identical to `site/dist/` at `main`'s `f596979`.
+The legacy one-page site is no longer served. Statements below that the site "has never been
+deployed" predate this and are superseded; whether Search Console is set up is not recorded here.
+
 **Purpose:** Living handover doc. Update it as work proceeds so progress survives a context reset.
 
 ---
@@ -1137,7 +1142,8 @@ of those three is true yet, and the reasons are not code:
    persona is now a record in `js/policy-data.js` and costs no template work — but the copy has
    to be written.
 4. **Calculators and tax pages** (§9.4 Phase 1a) are not started.
-5. **Not deployed.** No Search Console, so "indexed" cannot even be measured.
+5. ~~**Not deployed.**~~ Deployed 2026-10-26 (see the top of this file). "Indexed" still needs
+   Search Console to measure.
 
 **Phase 2 is glossary (250 pages) + guides (120).** The glossary half is now built — see §0e.
 Its gate is "glossary indexed; first AI citations appearing" — which requires Phase 1 to be live
@@ -1145,8 +1151,8 @@ and indexed first. Generating 370 hand-authored content pages before the existin
 deployed and measured is precisely the scaled-content pattern §9.4 and §13 exist to prevent.
 
 The build order is not arbitrary: data → verify → deploy → measure → then more pages. **The first
-two are now done; the site has never been deployed, so "measure" cannot start.** That is the
-actual blocker on everything below — not page count, not templates.
+three are now done (deployed 2026-10-26); "measure" needs Search Console.** That is the actual
+blocker on everything below — not page count, not templates.
 
 ---
 
@@ -1156,11 +1162,9 @@ Rewritten 2026-09-12. Everything above this point in the old list is done — CW
 persona authoring, the §0a logo blockers, Phase 0, and now the verification pass and the
 publish decision (§0g).
 
-1. **Deploy.** This is the blocker on everything else, and it has been for three sessions. The
-   build is 107 pages, link-clean, lab-clean on CWV. Nothing in the plan below Phase 1a can
-   start — and no gate in §9.4 can be measured — until the site is live and in Search Console.
-   One owner-only item still sits in front of it: the Search Console account itself (the
-   footer licence question is closed — there is no corporate licence).
+1. **~~Deploy~~ — done 2026-10-26; now measure.** The 107-page build is live. No gate in §9.4
+   can be measured until the site is in Search Console, which is the owner's account to set up
+   (the footer licence question is closed — there is no corporate licence).
 2. **Fix the CSR attribution.** CSR, complaints and solvency appear on every plan page, every
    comparison and the league table, and none of them is sourced: the IRDAI annual report
    publishes industry aggregates only (§0g). Either find the real source — the IRDAI *Handbook
@@ -1174,10 +1178,9 @@ publish decision (§0g).
 5. **Then, and only then, §5 data expansion** (Track A) — which still gates Phases 1b and 3–5.
    The five Tier A categories have zero plan records, so their hubs cannot generate at all.
 
-**Not blocking, worth doing when convenient:** `site/dist/` is tracked in git, so every build
-churns ~70 files and any parallel work conflicts there. `site/.gitignore` covers `.astro/`,
-`node_modules/` and `public/` but not `dist/`, despite §0b describing dist as gitignored. If the
-deploy is an upload from a local build rather than a checkout of the repo, add it.
+**Keep `site/dist/` tracked.** It churns on every build, but the deploy is an upload of a local
+build, and the committed `dist/` is the only record of exactly what is on the server — on
+2026-12-08 it was how the live site was matched back to `main` after the repo was thought lost.
 
 ### ⚠ Permissions — unresolved
 

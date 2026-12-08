@@ -9,8 +9,18 @@ and that divergence is what created those blockers in the first place.
 
 ## Current state
 
-**Two trees in one repo.** The Astro rebuild lives in `site/` (Phase 0, builds, not deployed) and is
-documented in SEO_ASTRO_PLAN.md §0b. The legacy static site below is what is still live.
+**Two trees in one repo, and the Astro one is live.** The Astro rebuild lives in `site/` and is
+documented in SEO_ASTRO_PLAN.md §0b. Its build, `site/dist/`, is what Hostinger serves: the
+contents of `site/dist/` are uploaded to `public_html` (no Node on the server). Checked
+2026-12-08: the live `public_html` (deployed 2026-10-26) was byte-identical to `site/dist/` at
+`main`'s `f596979`, and myinsurancebro.com served that same `index.html`. `site/dist/` is
+committed on purpose, so the repo records exactly what is deployed — rebuild and commit it with
+every source change, and re-upload it to publish.
+
+The legacy one-page site (root `index.html` + `js/main.js` etc., described below) is **no longer
+deployed**. It still shares `css/`, `js/`, `assets/` and the PHP lead files with the Astro build,
+which copies them in through `sync-public.mjs`, so those stay live through `site/dist/`. When the
+two disagree, the Astro side (`site/src/`) is the one visitors see.
 
 In `site/`: `src/content/` and `public/` are **generated** — rerun `npm run migrate` after touching
 `js/policy-data.js`, and never hand-edit either. Plan pages must source paths from
@@ -42,9 +52,11 @@ CSS shows one per breakpoint, so keep both in sync when a column changes.
 alone. `css/style.css` and `css/components.css` stay shared with the legacy site — do not fork them
 for Astro, and do not add Astro-only rules to them.
 
-Legacy static site served from Apache/Hostinger `public_html`:
+Legacy static site (formerly served from `public_html`; replaced there by the Astro build). Its
+shared files below still feed the Astro build:
 
-- `index.html` — the whole site, one page, 15 sections
+- `index.html` — the old whole-site page, one page, 15 sections. **Not deployed** — the live
+  homepage is `site/src/pages/index.astro`
 - `css/style.css` + `css/components.css` — design system (`data-theme` light/dark)
 - `js/policy-data.js` — the dataset (10 plans, 19 brands, 3 personas). Single source of truth, and
   that now includes the **persona panel copy** for #personas: headline, intro, pain points with
@@ -97,8 +109,13 @@ Legacy static site served from Apache/Hostinger `public_html`:
 
 ## Local preview
 
-`.claude/launch.json` + `.claude/static-server.js` (dependency-free node static server, port 4321).
-Needed because `file://` renders without CSS. Note `.fade-up` elements start at `opacity:0` and the
+**To see what myinsurancebro.com shows, preview the Astro build:** `npm run build` in `site/`,
+then `preview_start` config `astro` (port 4322, serves `site/dist/`). The `static` config below
+serves the repo root, i.e. the **legacy one-page site, which is not deployed** — it looks
+different from the live site, and that difference is expected.
+
+`.claude/launch.json` + `.claude/static-server.js` (dependency-free node static server, port 4321,
+legacy site). Needed because `file://` renders without CSS. Note `.fade-up` elements start at `opacity:0` and the
 IntersectionObserver in `js/main.js` does not fire in a non-composited browser pane — add `.visible`
 manually when screenshotting:
 `document.querySelectorAll('.fade-up').forEach(e=>e.classList.add('visible'))`
@@ -108,8 +125,7 @@ works is headless Chrome (`--headless=new --window-size=520,H --force-device-sca
 --screenshot=`) pointed at a throwaway frame page that holds the site in a 390px `<iframe>`
 (recipe in SEO_ASTRO_PLAN.md §0h). Delete the throwaway files before committing.
 
-The Astro build previews separately on port 4322 (`preview_start` config `astro`, serving
-`site/dist/` — build first). The pane also screenshots blank once a page is scrolled: to capture
+For the Astro build (port 4322, see above), note the pane also screenshots blank once a page is scrolled: to capture
 below the fold, set a tall viewport and shift the article with a negative `margin-top` while
 `scrollY` is 0, rather than scrolling.
 
