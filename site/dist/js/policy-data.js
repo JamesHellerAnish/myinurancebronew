@@ -148,8 +148,8 @@ var policyData = {
 
      These are registered trademarks, displayed nominatively to identify
      the insurers whose plans we advise on as an IRDAI-licensed advisor.
-     There is no corporate-agent appointment to lean on here — see §11 of
-     the handoff before adding any insurer we do not actually place.
+     See §11 of the handoff before adding any insurer we do not actually
+     place.
      ──────────────────────────────────────────────────────────── */
   brands: {
     'Axis Max Life':         { logo: 'axismax.png',      accent: '#143A72', initials: 'AM' },
