@@ -10,9 +10,9 @@ const SITE = 'https://myinsurancebro.com'
 /**
  * Sitewide organisation identity (§9.1).
  *
- * ⚠ irdaiRegistration is a placeholder. A licence number is a regulated claim and must not
- * be guessed — fill it from the certificate, with its expiry, before launch. §16.4 notes
- * Ditto publishes the registration number *and* its expiry date in the footer.
+ * Carries no licence identifier, deliberately: the IRDAI licences are held by the Chief
+ * Advisor and live on advisorPersonSchema() below. A licence number is a regulated claim —
+ * never add one here that the owner has not supplied.
  */
 export function organizationSchema() {
   return {
@@ -26,8 +26,6 @@ export function organizationSchema() {
       'term life and health insurance plans, scored against IRDAI claim-settlement and ' +
       'grievance disclosures.',
     areaServed: { '@type': 'Country', name: 'India' },
-    // TODO(launch): real IRDAI registration number + expiry. Do not invent one.
-    // identifier: { '@type': 'PropertyValue', name: 'IRDAI Registration', value: '...' },
   }
 }
 
@@ -62,10 +60,11 @@ export function websiteSchema() {
 
 /**
  * The Chief Advisor as a Person — §11's "named author + reviewer, with IRDAI certification".
- * Name and IRDAI licence number supplied by the owner 2026-09-11. Not independently verified
- * against IRDAI's own register — no lookup tool is available in this session — so this is
- * accepted as owner-stated fact, the same trust model CLAUDE.md invariant 7 uses for the team
- * roles: never invented, used once the owner states it.
+ * Name supplied by the owner 2026-09-11; the two IRDAI licence numbers supplied by the owner
+ * 2026-12-08. Not independently verified against IRDAI's own register — accepted as
+ * owner-stated fact, the same trust model CLAUDE.md invariant 7 uses for the team roles:
+ * never invented, used once the owner states it. Keep in step with the credential chips in
+ * index.html and components/home/Advisor.astro.
  */
 export function advisorPersonSchema() {
   return {
@@ -74,7 +73,10 @@ export function advisorPersonSchema() {
     name: 'Danish Pandita',
     jobTitle: 'Chief Advisor & Owner',
     worksFor: { '@id': `${SITE}/#organization` },
-    identifier: { '@type': 'PropertyValue', name: 'IRDAI Licence Number', value: 'MBHNOC5128059' },
+    identifier: [
+      { '@type': 'PropertyValue', name: 'IRDAI Licence Number', value: 'AIL5299202' },
+      { '@type': 'PropertyValue', name: 'IRDAI Licence Number', value: 'HCG230631172046' },
+    ],
   }
 }
 

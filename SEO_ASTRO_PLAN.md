@@ -177,8 +177,8 @@ Axis Max's critical-illness rider and several plans' entry ages are unconfirmed 
 — the document type just doesn't carry that table. Care Supreme, ABSL and ICICI are still only
 backed by a brochure/CIS, not the stronger policy wording.
 
-**Not touched this session, still open:** the IRDAI registration number in the footer
-(`CA0001`) and the FY2024–26 attribution question — both from §0b, both still need the owner.
+**Not touched this session, still open:** the FY2024–26 attribution question (§0b) — it still
+needs the owner.
 CSR/complaints/solvency figures were never cross-checked against IRDAI's own disclosures on any
 of the 10 — the IRDAI annual reports are still stuck behind WebFetch's 10 MB limit (see
 `data-raw/MANUAL-DOWNLOAD.md`).
@@ -199,9 +199,10 @@ unverified figures to a model with zero caveat while a human reader got one. `pl
 
 ### The Chief Advisor now has a name and a credential
 
-Owner-supplied 2026-09-11: **Danish Pandita**, IRDAI licence `MBHNOC5128059` — the *individual*
-advisor's licence, explicitly distinct from the Organization's own Corporate Agent registration
-(`CA0001`, still unresolved, see above). Not independently verified against IRDAI's own register —
+Owner-supplied 2026-09-11: **Danish Pandita**. IRDAI licence numbers **`AIL5299202`** and
+**`HCG230631172046`**, owner-supplied 2026-12-08, replacing the single number used before. There is
+no corporate licence: none is shown on the site or in the Organization schema, and none should be
+added unless the owner supplies one. Not independently verified against IRDAI's own register —
 no lookup tool is available in this environment — accepted as owner-stated fact, same trust model
 CLAUDE.md invariant 7 already uses for the team roles.
 
@@ -877,18 +878,13 @@ built `send-mail.php` under `php -S` in `dist/` returned `{"status":"success"}`,
 forms carry the frozen contract (`name`, `phone`, `email`, `product`, `preferred_time`). The test
 row was deleted. `mail_sent` was false, as expected with no local mail transport.
 
-#### 🔴 The IRDAI registration number is a launch blocker
+#### ✅ The IRDAI registration number (closed 2026-12-08)
 
-`organizationSchema()` deliberately omits it, with a "do not invent one" note from an earlier
-session. That judgement stands and was not overridden: a licence number in JSON-LD is a
-machine-readable regulated claim.
-
-**But the footer already publishes one**, live, today: *"IRDAI Registered Corporate Agent
-(Composite) · License No. CA0001 · Valid till 2027"*. `CA0001` reads like a placeholder. Either
-it is real — in which case put it in the schema — **or a placeholder licence number is currently
-published on a regulated advisory site and should be corrected before anything else ships.**
-Someone with the certificate needs to confirm which. This is the one item on the §9.1 list that
-cannot be closed by a developer.
+There is no corporate licence. The footer's corporate registration line was removed at the
+owner's instruction, and `organizationSchema()` carries no licence identifier. The two IRDAI
+licence numbers the owner supplied (`AIL5299202`, `HCG230631172046`) are the Chief Advisor's and
+live on `advisorPersonSchema()` and the advisor credential chips. A licence number in JSON-LD is a
+machine-readable regulated claim: never add one the owner has not supplied.
 
 #### On "301s from old hash entry points"
 
@@ -1163,8 +1159,8 @@ publish decision (§0g).
 1. **Deploy.** This is the blocker on everything else, and it has been for three sessions. The
    build is 107 pages, link-clean, lab-clean on CWV. Nothing in the plan below Phase 1a can
    start — and no gate in §9.4 can be measured — until the site is live and in Search Console.
-   Two owner-only items still sit in front of it: the `CA0001` licence number in the footer
-   (§0b) and the Search Console account itself.
+   One owner-only item still sits in front of it: the Search Console account itself (the
+   footer licence question is closed — there is no corporate licence).
 2. **Fix the CSR attribution.** CSR, complaints and solvency appear on every plan page, every
    comparison and the league table, and none of them is sourced: the IRDAI annual report
    publishes industry aggregates only (§0g). Either find the real source — the IRDAI *Handbook
