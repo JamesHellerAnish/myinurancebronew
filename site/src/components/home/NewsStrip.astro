@@ -1,0 +1,20 @@
+---
+import { latestNews } from '../../lib/news'
+import NewsCard from '../NewsCard.astro'
+
+const items = await latestNews(3)
+---
+
+{items.length > 0 && (
+  <section class="h-section h-news" id="news">
+    <div class="container">
+      <div class="h-head h-head-row">
+        <h2>Insurance news, and what to do about it</h2>
+        <a class="h-link" href="/news/">All news</a>
+      </div>
+      <div class="news-row">
+        {items.map((item) => <NewsCard item={item} level={3} linkToPage />)}
+      </div>
+    </div>
+  </section>
+)}

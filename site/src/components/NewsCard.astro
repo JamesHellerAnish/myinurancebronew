@@ -1,0 +1,33 @@
+---
+// One news item. Used by the home strip and /news/, so the source and the date can never go
+// missing from one of them.
+import type { CollectionEntry } from 'astro:content'
+import { TOPIC_LABELS, longDate } from '../lib/news'
+
+interface Props {
+  item: CollectionEntry<'news'>
+  level: 2 | 3
+  /** Home strip: the heading links to the item on /news/, and the id stays unique to /news/. */
+  linkToPage?: boolean
+}
+
+const { item, level, linkToPage = false } = Astro.props
+const { data } = item
+const Heading = `h${level}` as 'h2' | 'h3'
+---
+
+<article class="news-card" id={linkToPage ? undefined : item.id} data-topic={data.topic}>
+  <p class="news-meta">
+    <span class="news-topic">{TOPIC_LABELS[data.topic]}</span>
+    <time datetime={data.publishedOn.toISOString().slice(0, 10)}>{longDate(data.publishedOn)}</time>
+  </p>
+  <Heading>
+    {linkToPage ? <a href={`/news/#${item.id}`}>{data.title}</a> : data.title}
+  </Heading>
+  {!linkToPage && <p>{data.summary}</p>}
+  <div class="news-you">
+    <strong>What it means for you</strong>
+    <p>{data.forYou}</p>
+  </div>
+  <a class="news-source" href={data.sourceUrl} target="_blank" rel="nofollow noopener">Source: {data.sourceName}</a>
+</article>

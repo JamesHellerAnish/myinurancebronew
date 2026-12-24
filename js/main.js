@@ -568,6 +568,11 @@
       else if (btn.dataset.claimElsewhere) prod = 'Claim support (policy bought elsewhere)';
 
       openBookingModal(prod);
+
+      // No modal on the Astro page: the link scrolls to the closing form, so carry the
+      // topic across to its select instead of dropping it.
+      var inlineProduct = document.getElementById('bookProduct');
+      if (!bookingModal && inlineProduct && btn.dataset.claimElsewhere) inlineProduct.value = prod;
     });
   });
 
@@ -621,22 +626,17 @@
 
         if (responseMsg) {
           responseMsg.style.display = 'block';
-          responseMsg.className = 'form-response-msg success';
-          responseMsg.innerHTML = '✅ Thank you! Your request has been recorded. Our advisor will reach out to you shortly at support@myinsurancebro.com.';
-          form.reset();
-          setTimeout(function () {
-            if (form.id === 'modalBookingForm') closeBookingModal();
-          }, 3500);
+          // The request never got through, so say so. This used to thank the visitor and
+          // clear the form, which lost the lead and left them waiting for a call.
+          responseMsg.className = 'form-response-msg error';
+          responseMsg.innerHTML = 'That did not go through, so we do not have your number yet. Try again, or call <a href="tel:+919797383797">+91 97973 83797</a>.';
         }
       });
     });
   }
 
-  var inlineForm = document.getElementById('bookingForm');
-  var modalForm = document.getElementById('modalBookingForm');
-
-  handleFormSubmit(inlineForm);
-  handleFormSubmit(modalForm);
+  // Every booking form on the page: the hero card, the closing form and (legacy page) the modal.
+  document.querySelectorAll('form.booking-form').forEach(handleFormSubmit);
 
   /* ═══════════════════════════════════════════════════════
      INIT COMPLETE

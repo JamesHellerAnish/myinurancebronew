@@ -15,6 +15,22 @@
 
 /* ── Container ───────────────────────────────────────── */
 
+/* Sitewide refresh (2026-12), Astro only. Headings get their own face, and the purple accent
+   is retired so brand yellow is the only colour that asks for attention. */
+:root {
+  --font-display: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+  --color-text-secondary: #55617A;
+  --color-accent: var(--color-ink);
+  --color-accent-rgb: 11, 18, 32;
+  --color-accent-soft: var(--color-surface-2);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
 /* .navbar is `position: fixed` with height var(--navbar-height), so it is out of flow. The
    legacy one-pager compensates inside the hero section; a content page has no hero, so
    without this the breadcrumb renders underneath the navbar. */
@@ -1201,7 +1217,7 @@ main {
   margin-top: var(--space-2);
   font-weight: 700;
   font-size: var(--text-sm);
-  color: var(--color-primary);
+  color: var(--color-ink);
   text-decoration: none;
 }
 

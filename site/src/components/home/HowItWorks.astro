@@ -1,97 +1,56 @@
 ---
-// Section 4 — the bento grid.
+// What happens after you book, then how we are paid.
 //
-// Ported from index.html:1080. The tiles and their icons are unchanged; the copy is not.
-// Each tile used to carry a two-to-four-line paragraph, seven of them stacked, which made
-// the section read as an essay laid out in boxes. A bento grid is a scanning pattern — the
-// heading is the message and the line under it is the proof, so each body is now one line.
-//
-// The long version of "how claim support works" was the one tile that genuinely needed the
-// words; it links to #claim-support, which carries the four steps in full.
-const tiles = [
+// The commission answer sits on the page rather than three clicks deep, because it is the
+// first thing a careful buyer wonders about free advice. The facts are the ones in
+// src/lib/home.ts (faq1, faq2). It is a regulated disclosure: reword only deliberately.
+const steps = [
   {
-    class: 'bento-item wide ink',
-    tone: '',
-    icon: 'target',
-    title: 'We start with what you actually need',
-    body: 'Half the people who come to us need less cover than they were about to buy.',
+    title: 'We call when you said',
+    body: 'About fifteen minutes on your family, income, loans and any cover you already have.',
   },
   {
-    class: 'bento-item',
-    tone: 'teal',
-    icon: 'scale',
-    title: 'Numbers, not brochures',
-    body: 'Settlement ratios, complaints and waiting periods.',
+    title: 'You get two or three plans, with reasons',
+    body: 'Compared on claim settlement, complaints and waiting periods. If you need less cover, we say so.',
   },
   {
-    class: 'bento-item',
-    tone: 'warm',
-    icon: 'file-text',
-    title: 'Wording in plain English',
-    body: 'We read the exclusions out loud before you buy.',
+    title: 'We fill in the form with you',
+    body: 'Medical disclosures get checked twice. They are what a contested claim turns on.',
   },
   {
-    class: 'bento-item wide',
-    tone: 'danger',
-    icon: 'life-buoy',
-    title: 'Lifetime claim support — even on a policy you bought elsewhere',
-    body: 'Paperwork, pre-authorisation, insurer follow-ups, and the Ombudsman if it comes to that.',
-    link: { href: '#claim-support', label: 'How claim support works' },
-  },
-  {
-    class: 'bento-item',
-    tone: '',
-    icon: 'lock',
-    title: 'Zero spam, ever',
-    body: 'Your number is not a lead to be resold.',
-  },
-  {
-    class: 'bento-item',
-    tone: 'teal',
-    icon: 'wallet',
-    title: 'Free, and it stays free',
-    body: 'Same premium either way — you just get an advisor with it.',
-  },
-  {
-    class: 'bento-item wide',
-    tone: 'warm',
-    icon: 'calendar',
-    title: 'We check in at renewal, not just at the sale',
-    body: 'Marriage, a child, a home loan, parents crossing 60 — the file gets revisited.',
+    title: 'We stay for the claim',
+    body: 'Paperwork, pre-authorisation and follow-ups, then the Ombudsman if it comes to that.',
   },
 ]
 ---
 
-<section class="section-padding" id="how-it-works">
-  <div class="container">
-    <div class="section-header fade-up">
-      <h2>The <span class="highlight">My Insurance Bro</span> Experience</h2>
-      <p>From the right plan to lifetime claim support.</p>
+<section class="h-section" id="how-it-works">
+  <div class="container h-how">
+    <div>
+      <h2>What happens after you book</h2>
+      <ol class="h-steps">
+        {steps.map((step) => (
+          <li>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </li>
+        ))}
+      </ol>
     </div>
 
-    <div class="bento stagger">
-      {tiles.map((tile) => (
-        <div class={tile.class}>
-          <span class={`icon-tile${tile.tone ? ` ${tile.tone}` : ''}`}>
-            <svg class="icon"><use href={`#i-${tile.icon}`}></use></svg>
-          </span>
-          <h3>{tile.title}</h3>
-          <p>{tile.body}</p>
-          {tile.link && (
-            <div class="experience-card-links" style="margin-top:var(--space-4)">
-              <a href={tile.link.href}>{tile.link.label} <span class="arrow">→</span></a>
-            </div>
-          )}
-        </div>
-      ))}
-    </div>
-
-    <div class="section-cta fade-up">
-      <p>Fifteen minutes on a call covers all seven of these for your situation.</p>
-      <div class="section-cta-actions">
-        <a href="#cta" class="btn btn-primary">Get a quotation</a>
-        <a href="tel:+919797383797" class="btn btn-outline">Call advisor today</a>
-      </div>
-    </div>
+    <aside class="h-paid" id="how-we-are-paid">
+      <h2>How we are paid</h2>
+      <p>
+        You never pay us. If you buy through us, the insurer pays us a commission, the same
+        regulated commission any agent earns.
+      </p>
+      <dl>
+        <div><dt>You ask for advice</dt><dd>₹0</dd></div>
+        <div><dt>You decide not to buy</dt><dd>₹0</dd></div>
+        <div><dt>We help with a claim</dt><dd>₹0</dd></div>
+        <div><dt>You buy through us</dt><dd>Insurer pays us</dd></div>
+      </dl>
+      <a class="h-link" href="#faq">More on commissions in the questions below</a>
+    </aside>
   </div>
 </section>

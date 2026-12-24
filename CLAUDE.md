@@ -22,7 +22,7 @@ deployed**. It still shares `css/`, `js/`, `assets/` and the PHP lead files with
 which copies them in through `sync-public.mjs`, so those stay live through `site/dist/`. When the
 two disagree, the Astro side (`site/src/`) is the one visitors see.
 
-In `site/`: `src/content/` and `public/` are **generated** — rerun `npm run migrate` after touching
+In `site/`: `src/content/` (except `guides/` and `news/`) and `public/` are **generated** — rerun `npm run migrate` after touching
 `js/policy-data.js`, and never hand-edit either. Plan pages must source paths from
 `publishablePlans()` (`src/lib/plans.ts`), never `getCollection('plans')` directly — as of
 2026-09-11 (owner decision, SEO_ASTRO_PLAN.md §0g) that function returns every record regardless
@@ -47,6 +47,15 @@ not beside the desktop rule — and note that the booking-form and review-panel 
 *after* the responsive block in style.css, so a phone override for them needs extra
 specificity. `js/compare.js` renders the premium figures twice (table + `.premium-list`);
 CSS shows one per breakpoint, so keep both in sync when a column changes.
+
+**News** is `site/src/content/news/*.json`, one file per item, shown on the home page and `/news/`.
+A scheduled task on the owner's computer adds items every other day. The collection schema is the
+editorial gate: official source hosts only, capped lengths, a source date, and a `forYou` line.
+Paraphrase, never paste, and never loosen the host list to let an item through.
+
+`css/home.css` styles the home page and `/news/` only (linked through `Base.astro`'s `head` slot).
+On those pages brand yellow is a highlighter: policy wording, the main action, the claim panel.
+Do not bring back gradients, blurred blobs, or yellow text on white.
 
 `css/pages.css` is the Astro-only layer for the generated content pages, linked from `Base.astro`
 alone. `css/style.css` and `css/components.css` stay shared with the legacy site — do not fork them

@@ -96,7 +96,7 @@ for (const [url, file] of pages) {
 
 // url() references inside the shipped CSS — fonts and background images live here, and a
 // wrong path fails silently in the browser rather than erroring.
-for (const cssFile of ['css/style.css', 'css/components.css', 'css/pages.css', 'css/fonts.css']) {
+for (const cssFile of ['css/style.css', 'css/components.css', 'css/pages.css', 'css/home.css', 'css/fonts.css']) {
   const full = join(dist, cssFile)
   if (!existsSync(full)) continue
 

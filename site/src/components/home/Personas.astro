@@ -58,9 +58,8 @@ function hasOwnPage(persona: (typeof personas)[number]) {
 <section class="section-padding" id="personas">
   <div class="container">
     <div class="section-header fade-up">
-      <span class="eyebrow"><svg class="icon"><use href="#i-target"></use></svg> Built for your stage</span>
-      <h2>What's actually at risk <span class="highlight">right now</span></h2>
-      <p>Insurance advice that ignores your life stage is just a sales pitch. Pick the one that sounds like you.</p>
+      <h2>What is at risk at your stage of life</h2>
+      <p>Pick the one that sounds like you.</p>
     </div>
 
     <div class="persona-picker stagger" role="tablist" aria-label="Choose your life stage">
@@ -115,7 +114,6 @@ function hasOwnPage(persona: (typeof personas)[number]) {
                 {persona.pains.length > PAINS_ON_HOME
                   ? `${persona.pains.length - PAINS_ON_HOME} more risk${persona.pains.length - PAINS_ON_HOME === 1 ? '' : 's'} at this stage`
                   : `The full picture for ${persona.label.toLowerCase()}`}
-                <span class="arrow">→</span>
               </a>
             )}
           </div>

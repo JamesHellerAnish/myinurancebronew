@@ -32,6 +32,41 @@ deployed" predate this and are superseded; whether Search Console is set up is n
 
 ---
 
+## 0i. Session log: 2026-12-25 (home page redesign, news)
+
+Owner's brief: match the trust and flow of Ditto and Beshak, stay minimal, stay distinct, and
+add news from official insurer sites that updates every other day.
+
+**What the competitors do better, and what we took**
+
+| Site | What works | Here |
+|---|---|---|
+| Ditto | Booking card in the hero with the advisor's face; "how we make money" answered openly | Hero form; "How we are paid" beside the steps |
+| Beshak | Named expert and credentials up front; numbered steps | Licences in the hero; steps after booking |
+| Policybazaar, Niva Bupa | Discount grids and stacked promotions | Deliberately not followed |
+
+Not copied, because we have nothing true to put there: review ratings, "next slot tomorrow".
+
+**The idea that keeps it ours:** brand yellow is a highlighter. `ClauseReader.astro` marks up real
+policy wording from the glossary (with UIN), and the build fails if a marked phrase stops matching.
+
+**Removed from the home page:** Products (now the hero's chooser), Stats, Journey ("others vs us"
+called rivals commission-driven while we also earn commission), Checklist (guides are linked from
+Compare). Advisor and Team became `People.astro`. The page went from about 13,560 to 10,030 px.
+
+**Fixed on the way:** `js/main.js` thanked visitors and cleared the form when the request failed,
+which lost the lead. It now says it did not go through and gives the phone number.
+
+**News:** `src/content/news/*.json` plus the schema in `content.config.ts`. IRDAI pages and PDFs
+read fine with curl; HDFC ERGO's and Tata AIA's press pages render only in a browser; Tata AIG has
+no newsroom, so use `sitemap.xml` lastmod and its knowledge centre. IRDAI penalty orders against
+insurers are left out pending an owner decision.
+
+**Still open:** the per-insurer claim figures are credited to IRDAI in the disclaimer and meta
+description, which §0g found cannot be right. The new copy avoids the claim; the old copy has it.
+
+---
+
 ## 0h. Session log — 2026-09-12 (phone layout pass)
 
 > Branch `design/mobile-first-pass`. Touches only the shared CSS (`css/style.css`,

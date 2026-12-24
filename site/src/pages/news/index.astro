@@ -1,0 +1,85 @@
+---
+// /news/: every item on one page, each with its own anchor. No page per item: a two-sentence
+// paraphrase on a URL of its own is thin content, and there would be hundreds within a year.
+import Base from '../../layouts/Base.astro'
+import NewsCard from '../../components/NewsCard.astro'
+import Cta from '../../components/Cta.astro'
+import { breadcrumbSchema } from '../../lib/schema'
+import { fitDescription, fitTitle } from '../../lib/seo'
+import { TOPIC_LABELS, latestNews, longDate } from '../../lib/news'
+
+const items = await latestNews()
+const topics = (Object.keys(TOPIC_LABELS) as Array<keyof typeof TOPIC_LABELS>).filter((topic) =>
+  items.some((item) => item.data.topic === topic),
+)
+const updated = items.map((item) => item.data.addedOn).sort((a, b) => b.getTime() - a.getTime())[0]
+
+const description = fitDescription(
+  `${items.length} recent insurance updates from IRDAI and insurers, each with its source and ` +
+    'a plain line on what it means for your policy.',
+  ['Updated every other day.'],
+)
+---
+
+<Base
+  title={fitTitle(['Insurance News and What It Means', 'Insurance News'])}
+  description={description}
+  current="news"
+  modified={updated}
+  schemas={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'News', path: '/news/' }])]}
+>
+  <link slot="head" rel="stylesheet" href="/css/home.css" />
+  <div class="container news-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><span aria-current="page">News</span></li>
+      </ol>
+    </nav>
+
+    <h1>Insurance news, and what to do about it</h1>
+    <p class="h-lede">
+      We read the regulator’s and insurers’ own pages and keep what affects a policyholder.
+      {updated && <>Last updated {longDate(updated)}.</>}
+    </p>
+
+    <div class="news-filter" role="group" aria-label="Filter by topic" hidden>
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      {topics.map((topic) => (
+        <button type="button" data-filter={topic} aria-pressed="false">{TOPIC_LABELS[topic]}</button>
+      ))}
+    </div>
+
+    <div class="news-list">
+      {items.map((item) => <NewsCard item={item} level={2} />)}
+    </div>
+
+    <p class="news-note">
+      Summaries are ours; the linked page is the authority. This is general information, not
+      advice on your policy, and mentioning an insurer is not a recommendation.
+    </p>
+
+    <Cta
+      heading="Wondering if any of this changes your cover?"
+      body="Send us your policy and a licensed advisor will tell you. It is free."
+    />
+  </div>
+</Base>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('.news-filter')
+  const cards = document.querySelectorAll<HTMLElement>('.news-list .news-card')
+
+  if (bar) {
+    bar.hidden = false
+    const buttons = bar.querySelectorAll<HTMLButtonElement>('button')
+    buttons.forEach((button) =>
+      button.addEventListener('click', () => {
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)))
+        cards.forEach((card) => {
+          card.hidden = button.dataset.filter !== 'all' && card.dataset.topic !== button.dataset.filter
+        })
+      }),
+    )
+  }
+</script>

@@ -43,8 +43,8 @@ const links = [
     key,
   })),
   { href: '/methodology/', label: 'How we score', key: 'methodology' },
-  { href: '/#claim-support', label: 'Claim Support', key: 'claim-support' },
-  { href: '/#faq', label: 'FAQ', key: 'faq' },
+  { href: '/#claim-support', label: 'Claim support', key: 'claim-support' },
+  { href: '/news/', label: 'News', key: 'news' },
 ]
 ---
 
@@ -77,7 +77,7 @@ const links = [
           home page only, so an icon in the sitewide chrome would be an empty box on every
           generated page. Text label instead. */}
       <a href="tel:+919797383797" class="btn btn-ghost btn-sm nav-call">Call advisor</a>
-      <a href="/#cta" class="btn btn-primary btn-sm" id="navCta">Get a Quotation</a>
+      <a href="/#cta" class="btn btn-primary btn-sm" id="navCta">Book a free call</a>
       <button class="hamburger" id="hamburger" aria-label="Toggle menu">
         <span></span>
         <span></span>
@@ -88,7 +88,7 @@ const links = [
 
   <div class="mobile-drawer" id="mobileDrawer">
     {links.map((link) => <a href={link.href}>{link.label}</a>)}
-    <a href="/#cta" class="btn btn-primary">Get a Quotation</a>
+    <a href="/#cta" class="btn btn-primary">Book a free call</a>
     <a href="tel:+919797383797" class="btn btn-outline">Call advisor — +91 97973 83797</a>
     <a
       href="https://wa.me/919797383797"
