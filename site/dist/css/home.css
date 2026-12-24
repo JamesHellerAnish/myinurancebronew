@@ -1,0 +1,951 @@
+/* ═══════════════════════════════════════════════════════
+   MYINSURANCEBRO: home page and /news/ (Astro only)
+   ═══════════════════════════════════════════════════════
+
+   Linked through Base.astro's "head" slot by the two pages that use it. The legacy page
+   never loads it, so style.css and components.css stay shared rather than forked.
+
+   One idea carries the page: brand yellow is a highlighter. It marks policy wording, the
+   primary action and the claim-help panel, and nothing else. Everything around it is ink on
+   white, so there are no gradients, blurred shapes or tinted labels here.
+   ═══════════════════════════════════════════════════════ */
+
+/* ── The highlighter ─────────────────────────────────── */
+.marker {
+  color: inherit;
+  background: linear-gradient(var(--color-primary), var(--color-primary)) no-repeat 0 60% / 100% 78%;
+  padding-inline: .1em;
+  margin-inline: -.1em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marker-draw {
+    animation: marker-draw .7s .15s cubic-bezier(.4, 0, .2, 1) backwards;
+  }
+}
+
+@keyframes marker-draw {
+  from {
+    background-size: 0 78%;
+  }
+}
+
+/* ── Rhythm ──────────────────────────────────────────── */
+.h-section,
+.home > .section-padding {
+  padding-block: clamp(56px, 8vw, 104px);
+}
+
+/* Shared sections centre their headings; this page sets everything from the left edge. */
+.home .section-header,
+.h-head {
+  max-width: 44rem;
+  margin: 0 0 var(--space-10);
+  text-align: left;
+}
+
+.home h2,
+.news-page h1 {
+  font-size: clamp(1.75rem, 3.4vw, 2.625rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -.022em;
+  text-wrap: balance;
+}
+
+.home .section-header p,
+.h-head p,
+.h-lede {
+  max-width: 58ch;
+  margin: var(--space-4) 0 0;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.h-head-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-6);
+  max-width: none;
+}
+
+.h-link,
+.home .pain-more {
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-primary-dark);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.h-link:hover,
+.home .pain-more:hover {
+  text-decoration-thickness: 4px;
+}
+
+.home :focus-visible,
+.news-page :focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+/* ── Hero ────────────────────────────────────────────── */
+.h-hero {
+  padding-block: clamp(32px, 5vw, 72px) clamp(48px, 6vw, 88px);
+  background: var(--color-surface);
+}
+
+.h-hero .container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 448px);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: center;
+}
+
+.news-bar {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+  padding: 7px var(--space-4) 7px 7px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.news-bar time {
+  flex: none;
+  padding: 2px var(--space-2);
+  border-radius: 4px;
+  background: var(--color-ink);
+  color: #fff;
+  font-weight: 600;
+}
+
+.news-bar:hover span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.h-hero h1 {
+  max-width: 13ch;
+  font-size: clamp(2.5rem, 5.4vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -.03em;
+}
+
+.h-hero .h-lede {
+  max-width: 46ch;
+  margin-top: var(--space-6);
+}
+
+.h-hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+}
+
+.h-proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-10);
+  margin: var(--space-10) 0 0;
+}
+
+.h-proof dt {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.h-proof dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* Booking card. The form-field rules in style.css are shared; only the labels change. */
+.home .h-book {
+  margin: 0;
+  padding: var(--space-8);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 24px 48px -28px rgba(11, 18, 32, .28);
+}
+
+.h-book-who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.h-book-who img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.home .h-book h2 {
+  font-size: 1.5rem;
+}
+
+.h-book-who p {
+  margin-top: 2px;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.h-needs {
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  border: 0;
+}
+
+.h-needs legend,
+.home .form-field label {
+  margin-bottom: var(--space-2);
+  padding: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-text);
+}
+
+.home .form-field label {
+  margin-bottom: 0;
+}
+
+.h-needs-grid,
+.h-book-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.h-needs-grid label {
+  position: relative;
+  cursor: pointer;
+}
+
+.h-needs-grid input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.h-needs-grid span {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  font-size: .9375rem;
+  font-weight: 500;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.h-needs-grid label:hover span {
+  border-color: var(--color-ink);
+}
+
+.h-needs-grid input:checked + span {
+  border-color: var(--color-ink);
+  background: var(--color-primary);
+}
+
+.h-needs-grid input:focus-visible + span {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.h-book-fields {
+  gap: var(--space-4) var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.h-wide {
+  grid-column: 1 / -1;
+}
+
+.home .form-field input,
+.home .form-field select {
+  min-height: 48px;
+  border-color: #B9C2D0;
+  border-radius: 10px;
+  font-size: 1rem;
+}
+
+.h-book-note {
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+/* ── A clause, marked up ─────────────────────────────── */
+.clause-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.clause-tabs button,
+.news-filter button {
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--color-text);
+  font: 600 .9375rem var(--font-family);
+  cursor: pointer;
+}
+
+.clause-tabs button:hover,
+.news-filter button:hover {
+  border-color: var(--color-ink);
+}
+
+.clause-tabs button[aria-selected='true'],
+.news-filter button[aria-pressed='true'] {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: #fff;
+}
+
+.clause-panel {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+
+.clause-panel + .clause-panel {
+  margin-top: var(--space-10);
+}
+
+/* Without scripts every panel shows, one after another. */
+.js .clause-panel {
+  display: none;
+  margin-top: 0;
+}
+
+.js .clause-panel.is-on {
+  display: grid;
+}
+
+/* Policy paper: a serif, because that is what the document looks like. */
+.clause-paper {
+  margin: 0;
+  padding: clamp(28px, 4vw, 56px);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 1px 0 #fff, 0 7px 0 -3px #fff, 0 7px 0 -2px var(--color-border),
+    0 14px 0 -6px #fff, 0 14px 0 -5px var(--color-border);
+}
+
+.clause-paper blockquote {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.125rem, 1.7vw, 1.4375rem);
+  line-height: 1.75;
+  color: var(--color-ink);
+}
+
+.clause-paper figcaption {
+  margin-top: var(--space-6);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.clause-plain h3 {
+  margin-bottom: var(--space-2);
+  font-size: 1.125rem;
+}
+
+.clause-plain p {
+  margin-bottom: var(--space-6);
+  line-height: 1.65;
+  color: #3B475C;
+}
+
+/* ── Shared sections, quietened ──────────────────────── */
+.home .marquee {
+  padding-block: var(--space-5);
+}
+
+.home .marquee-track {
+  animation-duration: 70s;
+}
+
+.home #personas {
+  background: var(--color-surface);
+}
+
+.home #compare {
+  background: #fff;
+}
+
+.home .persona-card {
+  border-width: 1px;
+}
+
+.home .persona-card:hover {
+  transform: none;
+  border-color: var(--color-ink);
+  box-shadow: none;
+}
+
+.home .persona-card[aria-selected='true'] {
+  border-color: var(--color-ink);
+  box-shadow: inset 0 5px 0 var(--color-primary);
+}
+
+.home .persona-age,
+.home .persona-aside h4 {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.home .persona-panel {
+  box-shadow: none;
+}
+
+.home .persona-panel-head {
+  background: #fff;
+}
+
+.home .icon-tile {
+  background: var(--color-surface-2);
+  color: var(--color-ink);
+}
+
+.home .persona-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.home .cmp-more-card .arrow {
+  color: var(--color-ink);
+}
+
+/* One yellow button per view. In a grid of plans the repeated action stays quiet. */
+.home .btn-primary {
+  box-shadow: none;
+}
+
+.home .cmp-grid .btn-primary {
+  background: var(--color-ink);
+  color: #fff;
+}
+
+/* Closed means gone, including for keyboard users and page captures. */
+.home .cmp-tray:not(.open) {
+  visibility: hidden;
+}
+
+/* ── People ──────────────────────────────────────────── */
+.h-people {
+  background: var(--color-surface);
+}
+
+.h-people-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: center;
+}
+
+.h-people-lead > img {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  background: var(--color-primary);
+}
+
+.h-people blockquote {
+  max-width: 56ch;
+  margin: var(--space-8) 0 0;
+  padding-left: var(--space-6);
+  border-left: 5px solid var(--color-primary);
+  line-height: 1.65;
+}
+
+.h-people blockquote footer {
+  display: grid;
+  gap: 2px;
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.h-people blockquote strong {
+  font-size: 1rem;
+  color: var(--color-ink);
+}
+
+.h-person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin-top: var(--space-12);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--color-border);
+}
+
+.h-person img {
+  width: 112px;
+  height: 112px;
+  border-radius: 20px;
+  object-fit: cover;
+  object-position: top;
+  background: #fff;
+}
+
+.h-person p {
+  max-width: 60ch;
+  line-height: 1.6;
+  color: #3B475C;
+}
+
+.h-person .h-role {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+/* ── Claim help: the one block of solid yellow ───────── */
+.home .orphan-card {
+  background: var(--color-primary);
+}
+
+.home .orphan-card::after {
+  display: none;
+}
+
+.home .orphan-visual {
+  background: #fff;
+  color: var(--color-ink);
+}
+
+.home .orphan-visual h4,
+.home .orphan-step strong {
+  font-size: 1.0625rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-ink);
+}
+
+.home .orphan-step p {
+  color: var(--color-text-secondary);
+}
+
+.home .orphan-step:not(:last-child)::before {
+  background: var(--color-border);
+}
+
+.home .orphan-step-num {
+  background: var(--color-ink);
+  color: #fff;
+}
+
+.home .orphan-points .icon {
+  color: var(--color-ink);
+}
+
+/* ── After you book, and how we are paid ─────────────── */
+.h-how {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(40px, 7vw, 104px);
+  align-items: start;
+}
+
+/* No top padding on the section above: the claim panel already closes it. */
+.home #claim-support {
+  padding-bottom: 0;
+}
+
+.h-steps {
+  margin: var(--space-8) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.h-steps li {
+  position: relative;
+  padding: 0 0 var(--space-8) 64px;
+  counter-increment: step;
+}
+
+.h-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -4px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--color-ink);
+  border-radius: 50%;
+  background: #fff;
+  font: 700 1rem var(--font-display);
+}
+
+.h-steps li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 19px;
+  top: 36px;
+  bottom: 4px;
+  width: 2px;
+  background: var(--color-ink);
+}
+
+.h-steps li:last-child {
+  padding-bottom: 0;
+}
+
+.h-steps h3 {
+  margin-bottom: var(--space-1);
+  font-size: 1.1875rem;
+}
+
+.h-steps p {
+  max-width: 52ch;
+  line-height: 1.6;
+  color: #3B475C;
+}
+
+.h-paid {
+  padding: clamp(24px, 3vw, 40px);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+}
+
+.home .h-paid h2 {
+  font-size: 1.5rem;
+}
+
+.h-paid p {
+  margin-top: var(--space-3);
+  line-height: 1.6;
+  color: #3B475C;
+}
+
+.h-paid dl {
+  margin: var(--space-6) 0;
+}
+
+.h-paid dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.h-paid dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* ── News ────────────────────────────────────────────── */
+.h-news {
+  background: var(--color-surface);
+}
+
+.news-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.news-card {
+  display: flex;
+  flex-direction: column;
+  scroll-margin-top: calc(var(--navbar-height) + var(--space-6));
+}
+
+.news-row .news-card {
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.news-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.news-topic {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.news-card :is(h2, h3) {
+  margin: var(--space-3) 0 var(--space-4);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+}
+
+.news-card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.news-card h3 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.news-you {
+  margin-bottom: var(--space-5);
+  padding-left: var(--space-4);
+  border-left: 4px solid var(--color-primary);
+  font-size: .9375rem;
+  line-height: 1.6;
+}
+
+.news-you p {
+  margin-top: 2px;
+  color: #3B475C;
+}
+
+.news-source {
+  margin-top: auto;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  text-underline-offset: 3px;
+  text-decoration: underline;
+}
+
+.news-page {
+  padding-block: var(--space-10) var(--space-16);
+}
+
+.news-page .h-lede {
+  margin-bottom: var(--space-8);
+}
+
+.news-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.news-filter[hidden],
+.news-card[hidden] {
+  display: none;
+}
+
+.news-list {
+  max-width: 760px;
+  margin-top: var(--space-4);
+}
+
+.news-list .news-card {
+  padding-block: var(--space-8);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.news-list .news-card h2 {
+  font-size: 1.5rem;
+}
+
+.news-list .news-card > p:not(.news-meta) {
+  margin-bottom: var(--space-5);
+  line-height: 1.65;
+}
+
+/* Arriving from a link to one item. */
+.news-list .news-card:target h2 {
+  text-decoration: underline;
+  text-decoration-color: var(--color-primary);
+  text-decoration-thickness: 6px;
+  text-underline-offset: 5px;
+}
+
+.news-note {
+  max-width: 68ch;
+  margin-block: var(--space-8);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+/* ── Questions and closing form ──────────────────────── */
+/* The section carries an inline surface colour from the shared markup. */
+.home #faq {
+  background: #fff !important;
+}
+
+.home .final-cta {
+  background: var(--color-surface);
+}
+
+.home .final-cta-card {
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: #fff;
+  text-align: left;
+}
+
+.home .final-cta-card::before,
+.home .final-cta-card::after {
+  display: none;
+}
+
+.home .final-cta-card .cta-header p {
+  margin: var(--space-3) 0 0;
+}
+
+.home .final-cta-contact {
+  justify-content: flex-start;
+}
+
+.home .section-cta {
+  text-align: left;
+}
+
+.home .faq-list {
+  margin-inline: 0;
+}
+
+/* ── Tablet ──────────────────────────────────────────── */
+@media (max-width: 960px) {
+  .h-hero .container,
+  .clause-panel,
+  .h-people-lead,
+  .h-how {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .h-hero h1 {
+    max-width: 16ch;
+  }
+
+  .h-people-lead > img {
+    max-width: 300px;
+  }
+
+  .news-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── Phone ───────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .h-hero {
+    padding-top: var(--space-6);
+  }
+
+  .news-bar {
+    margin-bottom: var(--space-6);
+  }
+
+  .h-hero .h-lede {
+    margin-top: var(--space-4);
+    font-size: 1.0625rem;
+  }
+
+  /* The form is right below and the sticky bar has the phone number. */
+  .h-hero-copy .h-hero-links {
+    display: none;
+  }
+
+  .h-proof {
+    gap: var(--space-4) var(--space-8);
+    margin-top: var(--space-6);
+  }
+
+  .home .h-book {
+    padding: var(--space-5);
+  }
+
+  .h-book-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .h-needs-grid span {
+    padding-inline: 10px;
+    font-size: .875rem;
+    line-height: 1.25;
+  }
+
+  .h-needs-grid .icon {
+    flex: none;
+  }
+
+  /* Scroll sideways rather than stacking four tabs into two uneven rows. */
+  .clause-tabs {
+    flex-wrap: nowrap;
+    margin-inline: calc(-1 * var(--space-5));
+    padding-inline: var(--space-5);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .clause-tabs button {
+    flex: none;
+  }
+
+  .home .persona-card,
+  .home .persona-card h3 {
+    text-align: left;
+  }
+
+  .h-steps li {
+    padding-left: 56px;
+  }
+
+  .h-person {
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .h-person img {
+    width: 80px;
+    height: 80px;
+  }
+
+  .h-head-row {
+    display: block;
+  }
+
+  .h-head-row .h-link {
+    display: inline-block;
+    margin-top: var(--space-4);
+  }
+}

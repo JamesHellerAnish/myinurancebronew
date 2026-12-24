@@ -1,0 +1,128 @@
+---
+// The page's signature: a real clause, marked up the way an advisor would mark it.
+//
+// The wording is verbatim policy text from the glossary collection, with its UIN, so what a
+// visitor reads here is what they would find in the document. `mark` is the phrase that
+// decides a claim; the build fails if it stops matching the wording, because highlighting a
+// phrase the policy does not contain would defeat the whole point.
+//
+// Without JavaScript all four panels are simply shown in order.
+import { getEntry } from 'astro:content'
+
+const CLAUSES = [
+  {
+    slug: 'room-rent',
+    tab: 'Room rent',
+    mark: 'shall include the associated medical expenses',
+    ask: 'Is there a cap on room rent, and does going over it cut the rest of my bill too?',
+  },
+  {
+    slug: 'pre-existing-disease',
+    tab: 'Existing illness',
+    mark: 'not more than 36 months prior to the date of commencement of the policy issued by the insurer',
+    ask: 'Have I declared everything on the form, including what feels minor or long over?',
+  },
+  {
+    slug: 'co-payment',
+    tab: 'Co-payment',
+    mark: 'will bear a specified percentage of the admissible claims amount',
+    ask: 'What share do I pay on every claim, and does it change with my age or city?',
+  },
+  {
+    slug: 'portability',
+    tab: 'Switching insurer',
+    mark: 'transfer the credits gained',
+    ask: 'When is my renewal date? A switch has to start well before it.',
+  },
+]
+
+const clauses = await Promise.all(
+  CLAUSES.map(async (clause) => {
+    const entry = await getEntry('glossary', clause.slug)
+    if (!entry) throw new Error(`ClauseReader: no glossary entry "${clause.slug}"`)
+
+    const [before, after, extra] = entry.data.definition.split(clause.mark)
+    if (after === undefined || extra !== undefined) {
+      throw new Error(`ClauseReader: "${clause.mark}" must appear exactly once in ${clause.slug}`)
+    }
+    return { ...clause, ...entry.data, before, after }
+  }),
+)
+---
+
+<section class="h-section h-clauses" id="read-a-clause">
+  <div class="container">
+    <div class="h-head">
+      <h2>One sentence can decide your claim</h2>
+      <p>These are real lines from a health policy. Pick one and we will show you what it means at the hospital.</p>
+    </div>
+
+    <div class="clause" data-clauses>
+      <div class="clause-tabs" role="tablist" aria-label="Choose a clause">
+        {clauses.map((c, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`clause-tab-${c.slug}`}
+            aria-controls={`clause-${c.slug}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+          >
+            {c.tab}
+          </button>
+        ))}
+      </div>
+
+      {clauses.map((c, i) => (
+        <div
+          class={`clause-panel${i === 0 ? ' is-on' : ''}`}
+          role="tabpanel"
+          id={`clause-${c.slug}`}
+          aria-labelledby={`clause-tab-${c.slug}`}
+        >
+          <figure class="clause-paper">
+            <blockquote>
+              <strong>{c.term}</strong> {c.before}<mark class="marker marker-draw">{c.mark}</mark>{c.after}
+            </blockquote>
+            <figcaption>{c.source.insurer}, {c.source.document}. UIN {c.source.uin}</figcaption>
+          </figure>
+          <div class="clause-plain">
+            <h3>In plain English</h3>
+            <p>{c.plain}</p>
+            <h3>Ask this before you buy</h3>
+            <p>{c.ask}</p>
+            <a class="h-link" href={`/glossary/${c.slug}/`}>Why it matters at claim time</a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-clauses]')
+
+  if (root) {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'))
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'))
+
+    const select = (index: number, focus = false) => {
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('aria-selected', String(i === index))
+        tab.tabIndex = i === index ? 0 : -1
+        panels[i].classList.toggle('is-on', i === index)
+      })
+      if (focus) tabs[index].focus()
+    }
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i))
+      tab.addEventListener('keydown', (e) => {
+        const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
+        if (!step) return
+        e.preventDefault()
+        select((i + step + tabs.length) % tabs.length, true)
+      })
+    })
+  }
+</script>

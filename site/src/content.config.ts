@@ -261,4 +261,62 @@ const guides = defineCollection({
   }),
 })
 
-export const collections = { plans, insurers, personas, glossary, guides }
+/**
+ * News: one JSON file per item, written by hand or by the every-other-day scheduled task.
+ * `npm run migrate` does not touch this folder.
+ *
+ * The schema is the editorial gate, because nobody reviews each item before it builds. An
+ * item needs a dated page on an official site (the regulator or the insurer itself, never a
+ * blog or an aggregator), and the length caps force a paraphrase rather than a paste.
+ */
+const OFFICIAL_SOURCES = [
+  'irdai.gov.in',
+  'policyholder.gov.in',
+  'cioins.co.in',
+  'pib.gov.in',
+  'hdfcergo.com',
+  'tataaig.com',
+  'tataaia.com',
+  'hdfclife.com',
+  'iciciprulife.com',
+  'icicilombard.com',
+  'axismaxlife.com',
+  'bajajlifeinsurance.com',
+  'bajajgeneralinsurance.com',
+  'nivabupa.com',
+  'careinsurance.com',
+  'starhealth.in',
+  'adityabirlahealthinsurance.com',
+  'adityabirlacapital.com',
+  'sbigeneral.in',
+]
+
+function isOfficial(url: string) {
+  const { protocol, hostname } = new URL(url)
+  return (
+    protocol === 'https:' &&
+    OFFICIAL_SOURCES.some((host) => hostname === host || hostname.endsWith(`.${host}`))
+  )
+}
+
+const news = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/news' }),
+  schema: z
+    .object({
+      title: z.string().min(20).max(80),
+      /** What happened, in our words. */
+      summary: z.string().min(60).max(320),
+      /** What a policyholder can do with it. Never a recommendation to buy a product. */
+      forYou: z.string().min(40).max(260),
+      topic: z.enum(['claims', 'health', 'life', 'motor', 'rules']),
+      sourceName: z.string(),
+      sourceUrl: z.string().url().refine(isOfficial, 'sourceUrl must be an official site'),
+      /** The date on the source page, not the date we found it. */
+      publishedOn: z.coerce.date(),
+      addedOn: z.coerce.date(),
+    })
+    .strict()
+    .refine((item) => item.publishedOn <= item.addedOn, 'publishedOn is after addedOn'),
+})
+
+export const collections = { plans, insurers, personas, glossary, guides, news }

@@ -35,6 +35,7 @@ const CSS_URL =
   'https://fonts.googleapis.com/css2' +
   '?family=Inter:wght@400..800' +
   '&family=Space+Grotesk:wght@500..700' +
+  '&family=Bricolage+Grotesque:wght@500..800' +
   '&display=swap'
 
 /** Subsets worth shipping. Everything else in Google's reply is dropped. */

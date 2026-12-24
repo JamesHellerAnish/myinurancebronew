@@ -79,6 +79,14 @@ const { schemas = [], current, ...seo } = Astro.props
       href="/assets/fonts/inter-latin.woff2"
       crossorigin
     />
+    {/* Headings, including the home page's LCP element. */}
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/bricolage-grotesque-latin.woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="/css/fonts.css" />
 
     <link rel="stylesheet" href="/css/style.css" />
@@ -86,6 +94,8 @@ const { schemas = [], current, ...seo } = Astro.props
     <!-- The Astro-only layer: long-form content pages. The legacy one-pager does not link
          it, so style.css and components.css stay shared rather than forked. -->
     <link rel="stylesheet" href="/css/pages.css" />
+    {/* Page-type stylesheets: home.css for the home page and /news/. */}
+    <slot name="head" />
 
     <JsonLd schema={organizationSchema()} />
     {schemas.map((schema) => <JsonLd schema={schema} />)}

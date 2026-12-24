@@ -13,7 +13,7 @@
  * Pages with no meaningful date (the home page, hubs) are deliberately absent from the map
  * and ship no lastmod at all, which is better than a fabricated one.
  */
-import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs'
+import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -47,6 +47,16 @@ for (const file of readdirSync(plansDir).filter((f) => f.endsWith('.json'))) {
   const path = `/${CATEGORY_PATHS[plan.category]}/${plan.insurerSlug}/${plan.slug}/`
   map[path] = new Date(plan.lastVerified).toISOString()
 }
+
+// /news/ is as fresh as the newest item we added to it.
+const newsDir = join(siteRoot, 'src', 'content', 'news')
+const added = existsSync(newsDir)
+  ? readdirSync(newsDir)
+      .filter((f) => f.endsWith('.json'))
+      .map((f) => JSON.parse(readFileSync(join(newsDir, f), 'utf8')).addedOn)
+      .sort()
+  : []
+if (added.length) map['/news/'] = new Date(added[added.length - 1]).toISOString()
 
 mkdirSync(dirname(outFile), { recursive: true })
 writeFileSync(outFile, JSON.stringify(map, null, 2) + '\n')
